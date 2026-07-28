@@ -10,6 +10,7 @@ export default function Document() {
         <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
+        <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
       </Head>
       <body className="antialiased">
         <Main />

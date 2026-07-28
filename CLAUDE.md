@@ -143,6 +143,7 @@ What Supabase or Strapi returns internally is never the shape sent to the client
 | `web/src/lib/cloudinary.ts` | URL builder — client-safe, uses `@cloudinary/url-gen` |
 | `web/src/lib/strapi.ts` | Server-side Strapi fetch helper |
 | `web/src/lib/supabase.ts` | Supabase client — anon key only |
+| `web/src/lib/calendly.ts` | Calendly embed config — client-safe. Any CTA with Button URL `/book-demo` opens the Calendly popup instead of navigating; `web/src/pages/book-demo.tsx` is the full-page fallback for direct/shared visits |
 | `web/src/pages/api/revalidate.ts` | ISR webhook endpoint called by Strapi |
 | `web/src/utils/logger.ts` | Logger utility — use instead of `console.log` |
 | `web/src/types/` | All TypeScript DTOs and interfaces |
@@ -162,6 +163,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
 NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=yyuznnk7
 REVALIDATE_SECRET=
+NEXT_PUBLIC_CALENDLY_LINK=
 ```
 
 ### cms/.env

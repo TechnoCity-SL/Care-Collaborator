@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { isBookingTriggerUrl, openCalendlyPopup } from '@/lib/calendly';
 
 type ButtonVariant = 'primary' | 'secondary' | 'secondary-light';
 type ButtonSize = 'sm' | 'md' | 'lg';
@@ -44,6 +45,15 @@ export function Button({
   type = 'button',
 }: ButtonProps) {
   const classes = `${base} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const isBookingCta = !!href && !isExternal && isBookingTriggerUrl(href);
+
+  if (isBookingCta) {
+    return (
+      <button type="button" className={classes} onClick={openCalendlyPopup}>
+        {label}
+      </button>
+    );
+  }
 
   if (href) {
     if (isExternal) {
