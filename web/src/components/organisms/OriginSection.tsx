@@ -79,7 +79,7 @@ export function OriginSection({ data }: OriginSectionProps) {
                 </span>
               )}
 
-              <div className="rounded-[24px] bg-[#eef2fc] py-8 px-6 pt-10 shadow-sm">
+              <div className="rounded-[20px] bg-[#EFF5FF] py-8 px-6 pt-10 shadow-sm">
                 <div className="pb-8 flex items-start justify-between gap-3">
                   <div>
                     {problem_heading && (
@@ -93,7 +93,7 @@ export function OriginSection({ data }: OriginSectionProps) {
                       </p>
                     )}
                   </div>
-                  <Image src="/images/video-section/bird.png" alt="" width={56} height={50} className="shrink-0" />
+                  <Image src="/images/about/Bird-tweet.svg" alt="" width={56} height={50} className="shrink-0" />
                 </div>
 
                 <div className="border-t border-border" />
