@@ -19,7 +19,7 @@ export function ComparisonCard({
   averageSavingBody,
 }: ComparisonCardProps) {
   return (
-    <div className="relative">
+    <div className="relative max-w-[392px]">
       <div
         className="pointer-events-none absolute -top-12 -left-10 hidden select-none lg:block"
         aria-hidden="true"

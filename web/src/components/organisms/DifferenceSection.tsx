@@ -44,7 +44,7 @@ export function DifferenceSection({ data }: DifferenceSectionProps) {
       )}
 
       <div className="relative z-10 mx-auto max-w-[1300px] px-6 lg:px-0">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_392px] lg:gap-16">
           <div>
             {diff_label && (
               <SectionLabel label={diff_label} theme={hasBgImage ? 'dark' : 'light'} className="mb-3" />
