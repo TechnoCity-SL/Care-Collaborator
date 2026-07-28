@@ -190,7 +190,7 @@ export function RoiCalculatorWidget() {
 
           <Button
             label="Book a 30-minute demo"
-            href="/contact"
+            href="/book-demo"
             variant="primary"
             size="lg"
             className="relative mt-auto w-full justify-center"
