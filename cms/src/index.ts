@@ -273,13 +273,24 @@ const insightsPageSeed = {
   },
 };
 
+const categoriesSeed: { name: string; slug: string }[] = [
+  { name: 'Technology', slug: 'technology' },
+  { name: 'Onboarding', slug: 'onboarding' },
+  { name: 'Fuel & Costs', slug: 'fuel_and_costs' },
+  { name: 'E-Signature', slug: 'e_signature' },
+  { name: 'Digital Transformation', slug: 'digital_transformation' },
+  { name: 'Operations', slug: 'operations' },
+  { name: 'Digital', slug: 'digital' },
+];
+
+// `category` below is a categoriesSeed slug, resolved to a relation id in seedArticles.
 const articlesSeed = [
   {
     title: 'Stop double-handling data and wasting precious time',
     slug: 'stop-double-handling-data',
     excerpt: 'When your systems don\'t talk to each other, your team pays the price.',
     body: "When your systems don't talk to each other, your team is forced to rekey the same data across multiple platforms — burning hours every week on avoidable admin. Care Collaborator eliminates the problem at the source with deep integrations that create one source of truth from intake to claim.\n\nThe result? Coordinators spend their time on care, not copy-paste.",
-    category: 'technology' as const,
+    category: 'technology',
     author: 'Sarah Rendell',
     read_time: 5,
     featured: true,
@@ -290,7 +301,7 @@ const articlesSeed = [
     slug: 'double-handling-data-wasting-time',
     excerpt: 'When your systems don\'t talk to each other, your team pays the price.',
     body: "Double-handling data is one of the most common — and costly — inefficiencies in home care administration. Every time a coordinator enters the same information into two systems, you're paying twice: once in time, once in risk.\n\nThe solution isn't working harder. It's working smarter with the right integrations.",
-    category: 'technology' as const,
+    category: 'technology',
     author: 'Sarah Rendell',
     read_time: 5,
     featured: false,
@@ -301,7 +312,7 @@ const articlesSeed = [
     slug: 'seamless-participant-sign-up',
     excerpt: 'The secret to a seamless participant sign-up isn\'t just in the preparation.',
     body: "A seamless participant sign-up starts before the first home visit. It starts with having the right tools — ones that guide coordinators through every step, prompt for missing information, and capture signatures on the spot.\n\nHere's what the best providers do differently.",
-    category: 'onboarding' as const,
+    category: 'onboarding',
     author: 'Sarah Rendell',
     read_time: 4,
     featured: false,
@@ -312,7 +323,7 @@ const articlesSeed = [
     slug: 'stop-unapproved-service-leakage',
     excerpt: 'When a participant receives care that wasn\'t officially approved, the provider is often left holding the bill.',
     body: "Unapproved service leakage is a silent margin killer. It happens when care is delivered beyond the approved plan — often with good intentions — but without the documentation to back it up.\n\nThe fix is visibility: real-time budget tracking and automated alerts that flag risk before it becomes a loss.",
-    category: 'operations' as const,
+    category: 'operations',
     author: 'Priya L.',
     read_time: 6,
     featured: false,
@@ -323,7 +334,7 @@ const articlesSeed = [
     slug: 'time-to-go-digital',
     excerpt: 'Many home care providers are unintentionally sabotaging their own growth by clinging to manual processes.',
     body: "The home care sector is at a digital inflection point. Providers who cling to paper-based processes are paying a hidden tax — in time, in errors, in staff frustration, and in slower growth.\n\nDigital transformation doesn't have to be overwhelming. It starts with one workflow.",
-    category: 'digital' as const,
+    category: 'digital',
     author: 'James M.',
     read_time: 5,
     featured: false,
@@ -334,7 +345,7 @@ const articlesSeed = [
     slug: 'rising-fuel-costs-aged-care',
     excerpt: 'With petrol prices surging, Support at Home providers are facing a logistical crisis.',
     body: "Every 'quick trip' for a signature is costing providers more than they think. When fuel prices rise, the hidden cost of return visits becomes impossible to ignore.\n\nProviders who eliminate unnecessary travel through digital onboarding aren't just saving time — they're protecting their margins.",
-    category: 'fuel_and_costs' as const,
+    category: 'fuel_and_costs',
     author: 'Sarah R.',
     read_time: 4,
     featured: false,
@@ -345,7 +356,7 @@ const articlesSeed = [
     slug: 'eliminate-on-site-visits-e-signature',
     excerpt: 'Tired of driving to get participant signatures? Care Collaborator\'s built-in e-signature means agreements are finalised on the spot.',
     body: "The wet signature is the single biggest bottleneck in home care onboarding. It forces return visits, delays activation, and frustrates coordinators.\n\nBuilt-in e-signature changes everything. Agreements are signed on a tablet, on the spot, on the first visit — and stored securely in the audit trail.",
-    category: 'e_signature' as const,
+    category: 'e_signature',
     author: 'Priya L.',
     read_time: 3,
     featured: false,
@@ -356,7 +367,7 @@ const articlesSeed = [
     slug: 'stop-clunky-onboarding',
     excerpt: 'Are you making do with manual onboarding and paying for expensive add-on e-signature functionality?',
     body: "Bolting e-signature onto a spreadsheet workflow is like putting a jet engine on a bicycle. It's faster, sure — but the fundamental problem remains.\n\nSmooth onboarding isn't about adding tools to a broken process. It's about replacing the process entirely with one that's built for the first visit.",
-    category: 'onboarding' as const,
+    category: 'onboarding',
     author: 'Sarah R.',
     read_time: 4,
     featured: false,
@@ -581,7 +592,8 @@ export default {
     await seedHomePage(strapi);
     await seedAboutPage(strapi);
     await seedInsightsPage(strapi);
-    await seedArticles(strapi);
+    const categoryIdsBySlug = await seedCategories(strapi);
+    await seedArticles(strapi, categoryIdsBySlug);
     await seedRoiCalculatorPage(strapi);
     await seedPrivacyPage(strapi);
     await configureContentManagerView(strapi);
@@ -662,7 +674,34 @@ async function seedPrivacyPage(strapi: Core.Strapi) {
   await upsertSingle(strapi, 'api::privacy-page.privacy-page', privacyPageSeed, 'Privacy Page');
 }
 
-async function seedArticles(strapi: Core.Strapi) {
+async function seedCategories(strapi: Core.Strapi): Promise<Record<string, string>> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const docs = strapi.documents('api::category.category' as any);
+  const idsBySlug: Record<string, string> = {};
+
+  for (const category of categoriesSeed) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const existing = await docs.findFirst({ filters: { slug: category.slug } } as any);
+
+    if (existing) {
+      idsBySlug[category.slug] = existing.documentId;
+      continue;
+    }
+
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const created = await docs.create({ data: category as any });
+      idsBySlug[category.slug] = created.documentId;
+    } catch (err) {
+      strapi.log.error(`[seed] Failed to create Category "${category.name}": ${err}`);
+    }
+  }
+
+  strapi.log.info(`[seed] ${Object.keys(idsBySlug).length} Categories ensured.`);
+  return idsBySlug;
+}
+
+async function seedArticles(strapi: Core.Strapi, categoryIdsBySlug: Record<string, string>) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const docs = strapi.documents('api::article.article' as any);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -684,9 +723,10 @@ async function seedArticles(strapi: Core.Strapi) {
   }
 
   try {
-    for (const article of articlesSeed) {
+    for (const { category: categorySlug, ...article } of articlesSeed) {
+      const categoryId = categoryIdsBySlug[categorySlug];
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      await docs.create({ data: article as any, status: 'published' });
+      await docs.create({ data: { ...article, category: categoryId } as any, status: 'published' });
     }
     strapi.log.info(`[seed] ${articlesSeed.length} Articles created and published.`);
   } catch (err) {

@@ -1,31 +1,50 @@
-import type { ArticleCategory } from '@/types/pages';
+import type { CategoryDTO } from '@/types/pages';
 
 interface TagProps {
-  category: ArticleCategory;
+  category: CategoryDTO;
   className?: string;
 }
 
-export const categoryConfig: Record<ArticleCategory, { label: string; bgClass: string; textClass: string }> = {
-  technology:             { label: 'Technology',             bgClass: 'bg-cat-tech-bg',      textClass: 'text-cat-tech-text' },
-  onboarding:             { label: 'Onboarding',              bgClass: 'bg-cat-onboard-bg',   textClass: 'text-cat-onboard-text' },
-  fuel_and_costs:         { label: 'Fuel & costs',            bgClass: 'bg-cat-fuel-bg',      textClass: 'text-cat-fuel-text' },
-  e_signature:            { label: 'E-signature',             bgClass: 'bg-cat-esig-bg',      textClass: 'text-cat-esig-text' },
-  digital_transformation: { label: 'Digital transformation',  bgClass: 'bg-cat-transform-bg', textClass: 'text-cat-transform-text' },
-  operations:             { label: 'Operations',              bgClass: 'bg-cat-ops-bg',       textClass: 'text-cat-ops-text' },
-  digital:                { label: 'Digital',                 bgClass: 'bg-cat-digital-bg',   textClass: 'text-cat-digital-text' },
-};
+interface CategoryColors {
+  bgClass: string;
+  textClass: string;
+}
 
-export function getCategoryLabel(category: ArticleCategory): string {
-  return categoryConfig[category].label;
+// Categories are customer-managed in the CMS (no fixed list), so colour is derived
+// deterministically from the slug rather than looked up from a per-category map.
+const CATEGORY_COLOR_PALETTE: CategoryColors[] = [
+  { bgClass: 'bg-cat-1-bg', textClass: 'text-cat-1-text' },
+  { bgClass: 'bg-cat-2-bg', textClass: 'text-cat-2-text' },
+  { bgClass: 'bg-cat-3-bg', textClass: 'text-cat-3-text' },
+  { bgClass: 'bg-cat-4-bg', textClass: 'text-cat-4-text' },
+  { bgClass: 'bg-cat-5-bg', textClass: 'text-cat-5-text' },
+  { bgClass: 'bg-cat-6-bg', textClass: 'text-cat-6-text' },
+  { bgClass: 'bg-cat-7-bg', textClass: 'text-cat-7-text' },
+];
+
+function hashSlug(slug: string): number {
+  let hash = 0;
+  for (let i = 0; i < slug.length; i += 1) {
+    hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
+  }
+  return hash;
+}
+
+export function getCategoryColors(slug: string): CategoryColors {
+  return CATEGORY_COLOR_PALETTE[hashSlug(slug) % CATEGORY_COLOR_PALETTE.length];
+}
+
+export function getCategoryLabel(category: CategoryDTO): string {
+  return category.name;
 }
 
 export function Tag({ category, className = '' }: TagProps) {
-  const { label, bgClass, textClass } = categoryConfig[category];
+  const { bgClass, textClass } = getCategoryColors(category.slug);
   return (
     <span
       className={`inline-flex items-center rounded-full px-4 py-1 text-xs font-semibold uppercase tracking-wide ${bgClass} ${textClass} ${className}`}
     >
-      {label}
+      {category.name}
     </span>
   );
 }

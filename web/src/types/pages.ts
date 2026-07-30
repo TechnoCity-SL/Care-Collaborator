@@ -240,14 +240,19 @@ export interface BadgeDTO {
   label: string;
 }
 
-export type ArticleCategory =
-  | 'technology'
-  | 'onboarding'
-  | 'fuel_and_costs'
-  | 'e_signature'
-  | 'digital_transformation'
-  | 'operations'
-  | 'digital';
+export interface CategoryDTO {
+  id: number;
+  documentId: string;
+  name: string;
+  slug: string;
+}
+
+export interface TagDTO {
+  id: number;
+  documentId: string;
+  name: string;
+  slug: string;
+}
 
 export interface ArticleDTO {
   id: number;
@@ -257,7 +262,8 @@ export interface ArticleDTO {
   excerpt?: string;
   body: string;
   cover_image?: CloudinaryMediaDTO;
-  category: ArticleCategory;
+  category: CategoryDTO;
+  tags?: TagDTO[];
   author?: string;
   author_role?: string;
   read_time?: number;

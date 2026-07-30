@@ -7,6 +7,7 @@ import { ArticleLayout } from '@/components/templates/ArticleLayout';
 import { ArticleBody } from '@/components/molecules/ArticleBody';
 import { ListenToArticle } from '@/components/molecules/ListenToArticle';
 import { Tag } from '@/components/atoms/Tag';
+import { TagBadge } from '@/components/atoms/TagBadge';
 import { fetchArticleBySlug, fetchAllArticleSlugs } from '@/repositories/insightsRepository';
 import { fetchGlobal } from '@/repositories/globalRepository';
 import { logger } from '@/utils/logger';
@@ -56,6 +57,13 @@ const ArticlePage: NextPage<ArticlePageProps> = ({ article }) => {
             )}
             {article.read_time && <span>{article.read_time} min read</span>}
           </div>
+          {article.tags && article.tags.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {article.tags.map((tag) => (
+                <TagBadge key={tag.id} label={tag.name} variant="dark" />
+              ))}
+            </div>
+          )}
           <ListenToArticle body={article.body} className="mt-6" />
         </div>
       </div>

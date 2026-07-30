@@ -7,10 +7,11 @@ import {
   fetchArticles,
   fetchFeaturedArticle,
   fetchPopularArticles,
+  fetchCategories,
 } from '@/repositories/insightsRepository';
 import { fetchGlobal } from '@/repositories/globalRepository';
 import { logger } from '@/utils/logger';
-import type { InsightsPageDTO, ArticleDTO, GlobalDTO } from '@/types/pages';
+import type { InsightsPageDTO, ArticleDTO, CategoryDTO, GlobalDTO } from '@/types/pages';
 
 interface InsightsIndexPageProps {
   pageData: InsightsPageDTO;
@@ -18,6 +19,7 @@ interface InsightsIndexPageProps {
   featuredArticle: ArticleDTO | null;
   articles: ArticleDTO[];
   popularArticles: ArticleDTO[];
+  categories: CategoryDTO[];
 }
 
 const InsightsIndexPage: NextPage<InsightsIndexPageProps> = ({
@@ -25,6 +27,7 @@ const InsightsIndexPage: NextPage<InsightsIndexPageProps> = ({
   featuredArticle,
   articles,
   popularArticles,
+  categories,
 }) => {
   return (
     <>
@@ -42,6 +45,7 @@ const InsightsIndexPage: NextPage<InsightsIndexPageProps> = ({
         articles={articles}
         featuredArticle={featuredArticle}
         popularArticles={popularArticles}
+        categories={categories}
       />
     </>
   );
@@ -49,15 +53,16 @@ const InsightsIndexPage: NextPage<InsightsIndexPageProps> = ({
 
 export const getStaticProps: GetStaticProps<InsightsIndexPageProps> = async (context) => {
   try {
-    const [pageData, globalData, featuredArticle, { articles }, popularArticles] = await Promise.all([
+    const [pageData, globalData, featuredArticle, { articles }, popularArticles, categories] = await Promise.all([
       fetchInsightsPage(context.draftMode),
       fetchGlobal(),
       fetchFeaturedArticle(),
       fetchArticles({ pageSize: 60 }),
       fetchPopularArticles(),
+      fetchCategories(),
     ]);
     return {
-      props: { pageData, globalData, featuredArticle, articles, popularArticles },
+      props: { pageData, globalData, featuredArticle, articles, popularArticles, categories },
       revalidate: 3600,
     };
   } catch (error) {

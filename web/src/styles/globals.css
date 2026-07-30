@@ -36,21 +36,23 @@
   --color-border:         #e2e8f0;
   --color-muted:          #6b7280;
 
-  /* Article category colours — pastel background + matching accent text (from Figma) */
-  --color-cat-tech-bg:        #e8f2ff;
-  --color-cat-tech-text:      #104fae;
-  --color-cat-onboard-bg:     #ffd8d8;
-  --color-cat-onboard-text:   #961010;
-  --color-cat-fuel-bg:        #fff4c8;
-  --color-cat-fuel-text:      #968610;
-  --color-cat-esig-bg:        #ffe6d4;
-  --color-cat-esig-text:      #965e10;
-  --color-cat-digital-bg:     #f6e8ff;
-  --color-cat-digital-text:   #7926ae;
-  --color-cat-ops-bg:         #d7ffd9;
-  --color-cat-ops-text:       #269610;
-  --color-cat-transform-bg:   #dbeafe;
-  --color-cat-transform-text: #1d4ed8;
+  /* Article category colours — pastel background + matching accent text (from Figma).
+     Categories are customer-managed in the CMS, so each one is assigned a slot from
+     this fixed 7-colour palette by hashing its slug (see getCategoryColors in Tag.tsx). */
+  --color-cat-1-bg:  #e8f2ff;
+  --color-cat-1-text: #104fae;
+  --color-cat-2-bg:  #ffd8d8;
+  --color-cat-2-text: #961010;
+  --color-cat-3-bg:  #fff4c8;
+  --color-cat-3-text: #968610;
+  --color-cat-4-bg:  #ffe6d4;
+  --color-cat-4-text: #965e10;
+  --color-cat-5-bg:  #f6e8ff;
+  --color-cat-5-text: #7926ae;
+  --color-cat-6-bg:  #d7ffd9;
+  --color-cat-6-text: #269610;
+  --color-cat-7-bg:  #dbeafe;
+  --color-cat-7-text: #1d4ed8;
 
   /* ─── Font families ─────────────────────────────────────────────────────── */
   --font-heading:   var(--font-instrument), 'Instrument Sans', ui-sans-serif, sans-serif;

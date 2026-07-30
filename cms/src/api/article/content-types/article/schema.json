@@ -35,17 +35,17 @@
       "allowedTypes": ["images"]
     },
     "category": {
-      "type": "enumeration",
-      "enum": [
-        "technology",
-        "onboarding",
-        "fuel_and_costs",
-        "e_signature",
-        "digital_transformation",
-        "operations",
-        "digital"
-      ],
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "articles",
       "required": true
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "articles"
     },
     "author": {
       "type": "string"

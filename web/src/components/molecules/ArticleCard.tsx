@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Tag, categoryConfig } from '@/components/atoms/Tag';
+import { Tag, getCategoryColors } from '@/components/atoms/Tag';
 import type { ArticleDTO } from '@/types/pages';
 
 interface ArticleCardProps {
@@ -91,7 +91,7 @@ export function ArticleCard({ article, featured = false }: ArticleCardProps) {
     );
   }
 
-  const { bgClass } = categoryConfig[article.category];
+  const { bgClass } = getCategoryColors(article.category.slug);
 
   return (
     <Link

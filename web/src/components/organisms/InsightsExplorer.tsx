@@ -5,28 +5,19 @@ import { FilterPills } from '@/components/molecules/FilterPills';
 import { ArticleCard } from '@/components/molecules/ArticleCard';
 import { SidebarCtaCard } from '@/components/molecules/SidebarCtaCard';
 import { PopularArticlesList } from '@/components/molecules/PopularArticlesList';
-import { getCategoryLabel } from '@/components/atoms/Tag';
-import type { ArticleCategory, ArticleDTO, InsightsPageDTO } from '@/types/pages';
+import type { ArticleDTO, CategoryDTO, InsightsPageDTO } from '@/types/pages';
 
 interface InsightsExplorerProps {
   pageData: InsightsPageDTO;
   articles: ArticleDTO[];
   featuredArticle: ArticleDTO | null;
   popularArticles: ArticleDTO[];
+  categories: CategoryDTO[];
 }
-
-const FILTER_CATEGORIES: ArticleCategory[] = [
-  'technology',
-  'onboarding',
-  'fuel_and_costs',
-  'e_signature',
-  'digital_transformation',
-  'operations',
-];
 
 const PAGE_SIZE = 6;
 
-export function InsightsExplorer({ pageData, articles, featuredArticle, popularArticles }: InsightsExplorerProps) {
+export function InsightsExplorer({ pageData, articles, featuredArticle, popularArticles, categories }: InsightsExplorerProps) {
   const [category, setCategory] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -34,9 +25,9 @@ export function InsightsExplorer({ pageData, articles, featuredArticle, popularA
   const filterOptions = useMemo(
     () => [
       { value: 'all', label: 'All' },
-      ...FILTER_CATEGORIES.map((value) => ({ value, label: getCategoryLabel(value) })),
+      ...categories.map((c) => ({ value: c.slug, label: c.name })),
     ],
-    []
+    [categories]
   );
 
   const isFiltering = category !== 'all' || query.trim().length > 0;
@@ -45,7 +36,7 @@ export function InsightsExplorer({ pageData, articles, featuredArticle, popularA
     const normalizedQuery = query.trim().toLowerCase();
     return articles
       .filter((article) => isFiltering || article.id !== featuredArticle?.id)
-      .filter((article) => category === 'all' || article.category === category)
+      .filter((article) => category === 'all' || article.category.slug === category)
       .filter(
         (article) =>
           normalizedQuery === '' ||
