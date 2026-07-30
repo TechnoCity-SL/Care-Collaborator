@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Tag, getCategoryColors } from '@/components/atoms/Tag';
+import { formatReadMeta } from '@/utils/formatReadMeta';
 import type { ArticleDTO } from '@/types/pages';
 
 interface ArticleCardProps {
@@ -19,6 +20,7 @@ function formatDate(publishedAt: string) {
 export function ArticleCard({ article, featured = false }: ArticleCardProps) {
   const date = formatDate(article.publishedAt);
   const hasCoverImage = !!article.cover_image?.url;
+  const readMeta = formatReadMeta(article);
 
   if (featured) {
     return (
@@ -56,8 +58,8 @@ export function ArticleCard({ article, featured = false }: ArticleCardProps) {
                 <Tag category={article.category} />
                 <span className="font-sans text-sm text-footer-muted">{date}</span>
               </div>
-              {article.read_time && (
-                <span className="font-sans text-sm text-footer-muted">{article.read_time} min read</span>
+              {readMeta && (
+                <span className="font-sans text-sm text-footer-muted">{readMeta}</span>
               )}
             </div>
             <h3 className="font-heading text-xl font-semibold text-text-dark sm:text-2xl">
@@ -128,8 +130,8 @@ export function ArticleCard({ article, featured = false }: ArticleCardProps) {
           {article.author && (
             <span className="font-sans font-medium text-text-dark">- {article.author}</span>
           )}
-          {article.read_time && (
-            <span className="font-sans text-footer-muted">{article.read_time} min read</span>
+          {readMeta && (
+            <span className="font-sans text-footer-muted">{readMeta}</span>
           )}
         </div>
       </div>

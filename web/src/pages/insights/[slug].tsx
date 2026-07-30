@@ -12,6 +12,7 @@ import { TagBadge } from '@/components/atoms/TagBadge';
 import { fetchArticleBySlug, fetchAllArticleSlugs } from '@/repositories/insightsRepository';
 import { fetchGlobal } from '@/repositories/globalRepository';
 import { logger } from '@/utils/logger';
+import { formatReadMeta } from '@/utils/formatReadMeta';
 import type { ArticleDTO, GlobalDTO } from '@/types/pages';
 
 interface ArticlePageProps {
@@ -25,6 +26,7 @@ const ArticlePage: NextPage<ArticlePageProps> = ({ article }) => {
     month: 'long',
     year: 'numeric',
   });
+  const readMeta = formatReadMeta(article);
 
   useEffect(() => {
     const storageKey = `read-tracked:${article.slug}`;
@@ -70,7 +72,7 @@ const ArticlePage: NextPage<ArticlePageProps> = ({ article }) => {
                 {article.author_role && `, ${article.author_role}`}
               </span>
             )}
-            {article.read_time && <span>{article.read_time} min read</span>}
+            {readMeta && <span>{readMeta}</span>}
           </div>
           {article.tags && article.tags.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-2">
