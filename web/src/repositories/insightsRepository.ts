@@ -1,5 +1,14 @@
 import { strapiGet } from '@/lib/strapi';
+import { fetchReadCounts } from '@/repositories/readCountsRepository';
 import type { InsightsPageDTO, ArticleDTO } from '@/types/pages';
+
+// Read counts are tracked live in Supabase (see /api/track-read), independent of
+// Strapi, so incrementing a read never has to wake the (scale-to-zero) CMS.
+async function withReadCounts(articles: ArticleDTO[]): Promise<ArticleDTO[]> {
+  if (articles.length === 0) return articles;
+  const counts = await fetchReadCounts(articles.map((article) => article.slug));
+  return articles.map((article) => ({ ...article, read_count: counts[article.slug] ?? 0 }));
+}
 
 export async function fetchInsightsPage(draft = false): Promise<InsightsPageDTO> {
   const response = await strapiGet<{ data: InsightsPageDTO }>(
@@ -51,7 +60,7 @@ export async function fetchArticles(params?: {
       COVER_IMAGE_POPULATE
   );
   return {
-    articles: response.data,
+    articles: await withReadCounts(response.data),
     total: response.meta.pagination.total,
   };
 }
@@ -60,14 +69,15 @@ export async function fetchFeaturedArticle(): Promise<ArticleDTO | null> {
   const response = await strapiGet<{ data: ArticleDTO[] }>(
     '/articles?filters[featured][$eq]=true&pagination[pageSize]=1' + COVER_IMAGE_POPULATE
   );
-  return response.data[0] ?? null;
+  const [article] = await withReadCounts(response.data);
+  return article ?? null;
 }
 
 export async function fetchPopularArticles(): Promise<ArticleDTO[]> {
   const response = await strapiGet<{ data: ArticleDTO[] }>(
     '/articles?filters[popular][$eq]=true&pagination[pageSize]=4&sort=publishedAt:desc' + COVER_IMAGE_POPULATE
   );
-  return response.data;
+  return withReadCounts(response.data);
 }
 
 export async function fetchArticleBySlug(slug: string, draft = false): Promise<ArticleDTO | null> {
@@ -80,7 +90,8 @@ export async function fetchArticleBySlug(slug: string, draft = false): Promise<A
       COVER_IMAGE_POPULATE,
     { draft }
   );
-  return response.data[0] ?? null;
+  const [article] = await withReadCounts(response.data);
+  return article ?? null;
 }
 
 export async function fetchAllArticleSlugs(): Promise<string[]> {

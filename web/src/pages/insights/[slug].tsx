@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type { GetStaticPaths, GetStaticProps, NextPage } from 'next';
 import Head from 'next/head';
 import Image from 'next/image';
@@ -24,6 +25,20 @@ const ArticlePage: NextPage<ArticlePageProps> = ({ article }) => {
     month: 'long',
     year: 'numeric',
   });
+
+  useEffect(() => {
+    const storageKey = `read-tracked:${article.slug}`;
+    if (sessionStorage.getItem(storageKey)) return;
+    sessionStorage.setItem(storageKey, '1');
+
+    fetch('/api/track-read', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slug: article.slug }),
+    }).catch(() => {
+      // Non-critical: a failed read-count ping shouldn't affect the reading experience.
+    });
+  }, [article.slug]);
 
   return (
     <>

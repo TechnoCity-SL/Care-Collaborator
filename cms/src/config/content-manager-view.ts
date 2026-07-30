@@ -563,11 +563,6 @@ const contentTypeFieldMeta: Record<string, FieldMetaMap> = {
       description: 'Estimated reading time shown on the article page.',
       placeholder: 'e.g. 5',
     },
-    read_count: {
-      label: 'Read Count',
-      description: 'Number of reads shown on the popular-articles list (e.g. "1,204 reads"). Leave empty to hide.',
-      placeholder: 'e.g. 1200',
-    },
     featured: {
       label: 'Featured',
       description: 'Shows this article as the single highlighted article at the top of the Insights page. Only one article should be featured at a time.',

@@ -52,9 +52,6 @@
     "read_time": {
       "type": "integer"
     },
-    "read_count": {
-      "type": "integer"
-    },
     "featured": {
       "type": "boolean",
       "default": false
