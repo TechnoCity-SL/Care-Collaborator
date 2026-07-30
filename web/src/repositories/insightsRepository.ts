@@ -1,5 +1,5 @@
 import { strapiGet } from '@/lib/strapi';
-import type { InsightsPageDTO, ArticleDTO, CategoryDTO } from '@/types/pages';
+import type { InsightsPageDTO, ArticleDTO } from '@/types/pages';
 
 export async function fetchInsightsPage(draft = false): Promise<InsightsPageDTO> {
   const response = await strapiGet<{ data: InsightsPageDTO }>(
@@ -30,11 +30,7 @@ const COVER_IMAGE_POPULATE =
   '&populate[cover_image][fields][0]=url' +
   '&populate[cover_image][fields][1]=alternativeText' +
   '&populate[cover_image][fields][2]=width' +
-  '&populate[cover_image][fields][3]=height' +
-  '&populate[category][fields][0]=name' +
-  '&populate[category][fields][1]=slug' +
-  '&populate[tags][fields][0]=name' +
-  '&populate[tags][fields][1]=slug';
+  '&populate[cover_image][fields][3]=height';
 
 export async function fetchArticles(params?: {
   page?: number;
@@ -94,9 +90,7 @@ export async function fetchAllArticleSlugs(): Promise<string[]> {
   return response.data.map((a) => a.slug);
 }
 
-export async function fetchCategories(): Promise<CategoryDTO[]> {
-  const response = await strapiGet<{ data: CategoryDTO[] }>(
-    '/categories?sort=name:asc&pagination[pageSize]=100'
-  );
+export async function fetchCategories(): Promise<string[]> {
+  const response = await strapiGet<{ data: string[] }>('/article-taxonomy/categories');
   return response.data;
 }

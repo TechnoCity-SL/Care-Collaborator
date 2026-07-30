@@ -11,7 +11,7 @@ import {
 } from '@/repositories/insightsRepository';
 import { fetchGlobal } from '@/repositories/globalRepository';
 import { logger } from '@/utils/logger';
-import type { InsightsPageDTO, ArticleDTO, CategoryDTO, GlobalDTO } from '@/types/pages';
+import type { InsightsPageDTO, ArticleDTO, GlobalDTO } from '@/types/pages';
 
 interface InsightsIndexPageProps {
   pageData: InsightsPageDTO;
@@ -19,7 +19,7 @@ interface InsightsIndexPageProps {
   featuredArticle: ArticleDTO | null;
   articles: ArticleDTO[];
   popularArticles: ArticleDTO[];
-  categories: CategoryDTO[];
+  categories: string[];
 }
 
 const InsightsIndexPage: NextPage<InsightsIndexPageProps> = ({

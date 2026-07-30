@@ -35,17 +35,13 @@
       "allowedTypes": ["images"]
     },
     "category": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::category.category",
-      "inversedBy": "articles",
+      "type": "string",
+      "customField": "global::category-picker",
       "required": true
     },
     "tags": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::tag.tag",
-      "inversedBy": "articles"
+      "type": "json",
+      "customField": "global::tag-picker"
     },
     "author": {
       "type": "string"

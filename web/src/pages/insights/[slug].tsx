@@ -60,7 +60,7 @@ const ArticlePage: NextPage<ArticlePageProps> = ({ article }) => {
           {article.tags && article.tags.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-2">
               {article.tags.map((tag) => (
-                <TagBadge key={tag.id} label={tag.name} variant="dark" />
+                <TagBadge key={tag} label={tag} variant="dark" />
               ))}
             </div>
           )}

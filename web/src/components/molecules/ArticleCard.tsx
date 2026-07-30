@@ -91,7 +91,7 @@ export function ArticleCard({ article, featured = false }: ArticleCardProps) {
     );
   }
 
-  const { bgClass } = article.category ? getCategoryColors(article.category.slug) : { bgClass: 'bg-surface-alt' };
+  const { bgClass } = article.category ? getCategoryColors(article.category) : { bgClass: 'bg-surface-alt' };
 
   return (
     <Link

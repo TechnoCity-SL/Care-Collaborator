@@ -542,11 +542,11 @@ const contentTypeFieldMeta: Record<string, FieldMetaMap> = {
     },
     category: {
       label: 'Category',
-      description: 'Topic used to group and filter articles. Pick an existing Category, or create a new one from the Category collection if none fit.',
+      description: 'Topic used to group and filter articles. Type to search existing categories, or type a new name and press Enter to create one.',
     },
     tags: {
       label: 'Tags',
-      description: 'Optional labels for this article. Select any number of existing tags, or type a new name to create one on the fly.',
+      description: 'Optional labels for this article. Type to search existing tags, or type a new name and press Enter to create one — add as many as you like.',
     },
     author: {
       label: 'Author Name',
@@ -577,28 +577,6 @@ const contentTypeFieldMeta: Record<string, FieldMetaMap> = {
       description: 'Includes this article in the "Popular" list on the Insights page (up to 4 shown, most recent first).',
     },
     seo: { label: 'SEO', description: 'Search engine and social sharing metadata for this article.' },
-  },
-  'api::category.category': {
-    name: {
-      label: 'Name',
-      description: 'Category name shown on articles and in the Insights filter.',
-      placeholder: 'e.g. Compliance',
-    },
-    slug: {
-      label: 'URL Slug',
-      description: 'Auto-generated from the Name. Used to filter articles by category.',
-    },
-  },
-  'api::tag.tag': {
-    name: {
-      label: 'Name',
-      description: 'Tag name shown on articles.',
-      placeholder: 'e.g. NDIS',
-    },
-    slug: {
-      label: 'URL Slug',
-      description: 'Auto-generated from the Name.',
-    },
   },
   'api::global.global': {
     nav_links: {

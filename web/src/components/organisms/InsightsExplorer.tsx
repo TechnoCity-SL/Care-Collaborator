@@ -5,14 +5,14 @@ import { FilterPills } from '@/components/molecules/FilterPills';
 import { ArticleCard } from '@/components/molecules/ArticleCard';
 import { SidebarCtaCard } from '@/components/molecules/SidebarCtaCard';
 import { PopularArticlesList } from '@/components/molecules/PopularArticlesList';
-import type { ArticleDTO, CategoryDTO, InsightsPageDTO } from '@/types/pages';
+import type { ArticleDTO, InsightsPageDTO } from '@/types/pages';
 
 interface InsightsExplorerProps {
   pageData: InsightsPageDTO;
   articles: ArticleDTO[];
   featuredArticle: ArticleDTO | null;
   popularArticles: ArticleDTO[];
-  categories: CategoryDTO[];
+  categories: string[];
 }
 
 const PAGE_SIZE = 6;
@@ -25,7 +25,7 @@ export function InsightsExplorer({ pageData, articles, featuredArticle, popularA
   const filterOptions = useMemo(
     () => [
       { value: 'all', label: 'All' },
-      ...categories.map((c) => ({ value: c.slug, label: c.name })),
+      ...categories.map((name) => ({ value: name, label: name })),
     ],
     [categories]
   );
@@ -36,7 +36,7 @@ export function InsightsExplorer({ pageData, articles, featuredArticle, popularA
     const normalizedQuery = query.trim().toLowerCase();
     return articles
       .filter((article) => isFiltering || article.id !== featuredArticle?.id)
-      .filter((article) => category === 'all' || article.category?.slug === category)
+      .filter((article) => category === 'all' || article.category === category)
       .filter(
         (article) =>
           normalizedQuery === '' ||

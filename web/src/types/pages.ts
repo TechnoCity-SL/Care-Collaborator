@@ -240,20 +240,6 @@ export interface BadgeDTO {
   label: string;
 }
 
-export interface CategoryDTO {
-  id: number;
-  documentId: string;
-  name: string;
-  slug: string;
-}
-
-export interface TagDTO {
-  id: number;
-  documentId: string;
-  name: string;
-  slug: string;
-}
-
 export interface ArticleDTO {
   id: number;
   documentId: string;
@@ -262,10 +248,10 @@ export interface ArticleDTO {
   excerpt?: string;
   body: string;
   cover_image?: CloudinaryMediaDTO;
-  // Strapi's `required` flag on a relation isn't always enforced at publish time,
+  // Strapi's `required` flag isn't always enforced at publish time,
   // so an article can reach the frontend with no category set.
-  category: CategoryDTO | null;
-  tags?: TagDTO[];
+  category: string | null;
+  tags?: string[];
   author?: string;
   author_role?: string;
   read_time?: number;

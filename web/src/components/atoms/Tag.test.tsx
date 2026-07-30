@@ -1,29 +1,34 @@
 import { render, screen } from '@testing-library/react';
 import { Tag, getCategoryColors, getCategoryLabel } from './Tag';
-import type { CategoryDTO } from '@/types/pages';
-
-function makeCategory(overrides: Partial<CategoryDTO> = {}): CategoryDTO {
-  return { id: 1, documentId: 'doc-1', name: 'Technology', slug: 'technology', ...overrides };
-}
 
 describe('Tag', () => {
   it('renders the category name', () => {
-    render(<Tag category={makeCategory({ name: 'Compliance', slug: 'compliance' })} />);
+    render(<Tag category="Compliance" />);
     expect(screen.getByText('Compliance')).toBeInTheDocument();
   });
 
-  it('exposes the category name via getCategoryLabel', () => {
-    expect(getCategoryLabel(makeCategory({ name: 'Operations' }))).toBe('Operations');
+  it('falls back to "Uncategorised" when there is no category', () => {
+    render(<Tag category={null} />);
+    expect(screen.getByText('Uncategorised')).toBeInTheDocument();
   });
 
-  it('assigns the same colours to the same slug every time', () => {
-    const first = getCategoryColors('new-customer-category');
-    const second = getCategoryColors('new-customer-category');
+  it('exposes the category name via getCategoryLabel', () => {
+    expect(getCategoryLabel('Operations')).toBe('Operations');
+    expect(getCategoryLabel(null)).toBe('Uncategorised');
+  });
+
+  it('assigns the same colours to the same category every time', () => {
+    const first = getCategoryColors('New Customer Category');
+    const second = getCategoryColors('New Customer Category');
     expect(first).toEqual(second);
   });
 
-  it('assigns a colour to slugs outside the original fixed category list', () => {
-    const colors = getCategoryColors('a-brand-new-category-a-customer-just-created');
+  it('is case-insensitive when assigning colours', () => {
+    expect(getCategoryColors('Technology')).toEqual(getCategoryColors('technology'));
+  });
+
+  it('assigns a colour to any customer-created category name', () => {
+    const colors = getCategoryColors('A Brand New Category A Customer Just Created');
     expect(colors.bgClass).toMatch(/^bg-cat-\d-bg$/);
     expect(colors.textClass).toMatch(/^text-cat-\d-text$/);
   });

@@ -1,7 +1,5 @@
-import type { CategoryDTO } from '@/types/pages';
-
 interface TagProps {
-  category: CategoryDTO | null;
+  category: string | null;
   className?: string;
 }
 
@@ -10,8 +8,8 @@ interface CategoryColors {
   textClass: string;
 }
 
-// Categories are customer-managed in the CMS (no fixed list), so colour is derived
-// deterministically from the slug rather than looked up from a per-category map.
+// Categories are free text, customer-managed in the CMS (no fixed list), so colour is
+// derived deterministically from the name rather than looked up from a per-category map.
 const CATEGORY_COLOR_PALETTE: CategoryColors[] = [
   { bgClass: 'bg-cat-1-bg', textClass: 'text-cat-1-text' },
   { bgClass: 'bg-cat-2-bg', textClass: 'text-cat-2-text' },
@@ -22,25 +20,26 @@ const CATEGORY_COLOR_PALETTE: CategoryColors[] = [
   { bgClass: 'bg-cat-7-bg', textClass: 'text-cat-7-text' },
 ];
 
-function hashSlug(slug: string): number {
+function hashCategoryName(name: string): number {
+  const normalized = name.trim().toLowerCase();
   let hash = 0;
-  for (let i = 0; i < slug.length; i += 1) {
-    hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
+  for (let i = 0; i < normalized.length; i += 1) {
+    hash = (hash * 31 + normalized.charCodeAt(i)) >>> 0;
   }
   return hash;
 }
 
-export function getCategoryColors(slug: string): CategoryColors {
-  return CATEGORY_COLOR_PALETTE[hashSlug(slug) % CATEGORY_COLOR_PALETTE.length];
+export function getCategoryColors(name: string): CategoryColors {
+  return CATEGORY_COLOR_PALETTE[hashCategoryName(name) % CATEGORY_COLOR_PALETTE.length];
 }
 
-export function getCategoryLabel(category: CategoryDTO | null): string {
-  return category?.name ?? 'Uncategorised';
+export function getCategoryLabel(category: string | null): string {
+  return category?.trim() || 'Uncategorised';
 }
 
 export function Tag({ category, className = '' }: TagProps) {
   const { bgClass, textClass } = category
-    ? getCategoryColors(category.slug)
+    ? getCategoryColors(category)
     : { bgClass: 'bg-surface-alt', textClass: 'text-muted' };
   return (
     <span
