@@ -262,7 +262,9 @@ export interface ArticleDTO {
   excerpt?: string;
   body: string;
   cover_image?: CloudinaryMediaDTO;
-  category: CategoryDTO;
+  // Strapi's `required` flag on a relation isn't always enforced at publish time,
+  // so an article can reach the frontend with no category set.
+  category: CategoryDTO | null;
   tags?: TagDTO[];
   author?: string;
   author_role?: string;

@@ -36,7 +36,7 @@ export function InsightsExplorer({ pageData, articles, featuredArticle, popularA
     const normalizedQuery = query.trim().toLowerCase();
     return articles
       .filter((article) => isFiltering || article.id !== featuredArticle?.id)
-      .filter((article) => category === 'all' || article.category.slug === category)
+      .filter((article) => category === 'all' || article.category?.slug === category)
       .filter(
         (article) =>
           normalizedQuery === '' ||

@@ -1,7 +1,7 @@
 import type { CategoryDTO } from '@/types/pages';
 
 interface TagProps {
-  category: CategoryDTO;
+  category: CategoryDTO | null;
   className?: string;
 }
 
@@ -34,17 +34,19 @@ export function getCategoryColors(slug: string): CategoryColors {
   return CATEGORY_COLOR_PALETTE[hashSlug(slug) % CATEGORY_COLOR_PALETTE.length];
 }
 
-export function getCategoryLabel(category: CategoryDTO): string {
-  return category.name;
+export function getCategoryLabel(category: CategoryDTO | null): string {
+  return category?.name ?? 'Uncategorised';
 }
 
 export function Tag({ category, className = '' }: TagProps) {
-  const { bgClass, textClass } = getCategoryColors(category.slug);
+  const { bgClass, textClass } = category
+    ? getCategoryColors(category.slug)
+    : { bgClass: 'bg-surface-alt', textClass: 'text-muted' };
   return (
     <span
       className={`inline-flex items-center rounded-full px-4 py-1 text-xs font-semibold uppercase tracking-wide ${bgClass} ${textClass} ${className}`}
     >
-      {category.name}
+      {getCategoryLabel(category)}
     </span>
   );
 }
