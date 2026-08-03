@@ -1,11 +1,16 @@
-app = "care-collaborator-cms"
-primary_region = "sin"
+# fly.toml app configuration file generated for care-collaborator-cms-live on 2026-08-03T06:02:01Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'care-collaborator-cms-live'
+primary_region = 'syd'
 
 [build]
 
 [env]
-  PORT = "1337"
-  NODE_ENV = "production"
+  NODE_ENV = 'production'
+  PORT = '1337'
 
 [http_service]
   internal_port = 1337
@@ -15,6 +20,7 @@ primary_region = "sin"
   min_machines_running = 1
 
 [[vm]]
-  memory = "512mb"
-  cpu_kind = "shared"
+  memory = '512mb'
+  cpu_kind = 'shared'
   cpus = 1
+  memory_mb = 512
