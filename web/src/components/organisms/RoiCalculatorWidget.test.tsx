@@ -16,7 +16,7 @@ describe('RoiCalculatorWidget', () => {
   it('updates the result when the package level changes', () => {
     render(<RoiCalculatorWidget />);
 
-    const select = screen.getByLabelText('Package level') as HTMLSelectElement;
+    const select = screen.getByLabelText('Average package value') as HTMLSelectElement;
     fireEvent.change(select, { target: { value: PACKAGE_TIERS[2].id } });
 
     const expected = calculateRoi({ ...DEFAULT_INPUTS, packageLevelId: PACKAGE_TIERS[2].id });

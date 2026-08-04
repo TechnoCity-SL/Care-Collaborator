@@ -60,7 +60,7 @@ export function RoiCalculatorWidget() {
 
           <FormField
             id="package-level"
-            label="Package level"
+            label="Average package value"
             helperText="Sets the monthly value used below"
             footnote="*Indicative Low/Medium/High rates — confirm against your current published rates."
           >
