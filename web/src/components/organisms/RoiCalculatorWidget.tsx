@@ -52,7 +52,7 @@ export function RoiCalculatorWidget() {
             <NumberInput
               id="package-count"
               min={0}
-              max={2000}
+              max={10000}
               value={inputs.packageCount}
               onChange={(value) => setInputs((prev) => ({ ...prev, packageCount: value }))}
             />

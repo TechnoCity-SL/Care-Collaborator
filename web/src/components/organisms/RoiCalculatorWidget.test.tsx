@@ -35,13 +35,13 @@ describe('RoiCalculatorWidget', () => {
     expect(screen.getByText(formatCurrency(expected.monthlyProfit))).toBeInTheDocument();
   });
 
-  it('clamps the package count input to the 2000 maximum', () => {
+  it('clamps the package count input to the 10000 maximum', () => {
     render(<RoiCalculatorWidget />);
 
     const input = screen.getByLabelText('Total number of participants') as HTMLInputElement;
-    fireEvent.change(input, { target: { value: '5000' } });
+    fireEvent.change(input, { target: { value: '15000' } });
 
-    expect(input.value).toBe('2000');
+    expect(input.value).toBe('10000');
   });
 
   it('renders a single demo booking link in the result panel', () => {
