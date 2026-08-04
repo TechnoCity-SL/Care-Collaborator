@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Button } from '@/components/atoms/Button';
 import { Heading } from '@/components/atoms/Heading';
 import { SectionLabel } from '@/components/atoms/SectionLabel';
+import { NumberInput } from '@/components/atoms/NumberInput';
 import { Select } from '@/components/atoms/Select';
 import { Slider } from '@/components/atoms/Slider';
 import { FormField } from '@/components/molecules/FormField';
@@ -42,23 +43,16 @@ export function RoiCalculatorWidget() {
             <SectionLabel label="Your inputs" size="sm" />
             <Heading
               as="h3"
-              text="Tell us about your provider."
+              text="Tell us about your organisation"
               className="font-heading text-2xl font-semibold text-text-card"
             />
           </div>
 
-          <FormField
-            id="package-count"
-            label="Total number of Clients"
-            helperText="How many recipients are on the books"
-            valueLabel={inputs.packageCount.toLocaleString('en-AU')}
-            valueVariant="boxed"
-          >
-            <Slider
+          <FormField id="package-count" label="Total number of participants">
+            <NumberInput
               id="package-count"
               min={0}
               max={2000}
-              step={10}
               value={inputs.packageCount}
               onChange={(value) => setInputs((prev) => ({ ...prev, packageCount: value }))}
             />
@@ -68,7 +62,7 @@ export function RoiCalculatorWidget() {
             id="package-level"
             label="Package level"
             helperText="Sets the monthly value used below"
-            footnote="*Indicative levels 1–4 — confirm against your current published rates."
+            footnote="*Indicative Low/Medium/High rates — confirm against your current published rates."
           >
             <Select
               id="package-level"
@@ -111,7 +105,6 @@ export function RoiCalculatorWidget() {
                 <span className="font-normal text-[#686869]">(per package)</span>
               </>
             }
-            badge={upliftBadge}
           >
             <div
               id="price-option"

@@ -12,10 +12,10 @@ describe('calculateRoi', () => {
   it('produces internally consistent results for the default inputs', () => {
     const result = calculateRoi(DEFAULT_INPUTS);
 
-    expect(result.perPackageMonthlyUplift).toBeCloseTo(29.76, 2);
+    expect(result.perPackageMonthlyUplift).toBeCloseTo(124.98, 2);
     expect(result.careCollaboratorCostPerPackage).toBeCloseTo(5, 2);
-    expect(result.perPackageMonthlyProfit).toBeCloseTo(24.76, 2);
-    expect(result.monthlyProfit).toBeCloseTo(24.76 * DEFAULT_INPUTS.packageCount, 2);
+    expect(result.perPackageMonthlyProfit).toBeCloseTo(119.98, 2);
+    expect(result.monthlyProfit).toBeCloseTo(119.98 * DEFAULT_INPUTS.packageCount, 2);
     expect(result.annualisedUplift).toBeCloseTo(result.monthlyProfit * 12, 2);
     expect(result.paybackMultiple).toBeCloseTo(
       result.perPackageMonthlyUplift / result.careCollaboratorCostPerPackage,

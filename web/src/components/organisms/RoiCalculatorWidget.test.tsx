@@ -6,7 +6,7 @@ describe('RoiCalculatorWidget', () => {
   it('renders both panels with the default result', () => {
     render(<RoiCalculatorWidget />);
 
-    expect(screen.getByText('Tell us about your provider.')).toBeInTheDocument();
+    expect(screen.getByText('Tell us about your organisation')).toBeInTheDocument();
     expect(screen.getByText('If you switched on Care Collaborator…')).toBeInTheDocument();
 
     const defaultResult = calculateRoi(DEFAULT_INPUTS);
@@ -23,13 +23,25 @@ describe('RoiCalculatorWidget', () => {
     expect(screen.getByText(formatCurrency(expected.monthlyProfit))).toBeInTheDocument();
   });
 
-  it('updates the displayed value when the package count slider changes', () => {
+  it('updates the result when the package count input changes', () => {
     render(<RoiCalculatorWidget />);
 
-    const slider = screen.getByLabelText('Total number of Clients') as HTMLInputElement;
-    fireEvent.change(slider, { target: { value: '1000' } });
+    const input = screen.getByLabelText('Total number of participants') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '1000' } });
 
-    expect(screen.getByText('1,000')).toBeInTheDocument();
+    expect(input.value).toBe('1000');
+
+    const expected = calculateRoi({ ...DEFAULT_INPUTS, packageCount: 1000 });
+    expect(screen.getByText(formatCurrency(expected.monthlyProfit))).toBeInTheDocument();
+  });
+
+  it('clamps the package count input to the 2000 maximum', () => {
+    render(<RoiCalculatorWidget />);
+
+    const input = screen.getByLabelText('Total number of participants') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '5000' } });
+
+    expect(input.value).toBe('2000');
   });
 
   it('renders a single demo booking link in the result panel', () => {
