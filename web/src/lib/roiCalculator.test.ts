@@ -40,10 +40,10 @@ describe('calculateRoi', () => {
   });
 
   it('increases monthly profit for a higher-value package tier', () => {
-    const level1 = calculateRoi({ ...DEFAULT_INPUTS, packageLevelId: PACKAGE_TIERS[0].id });
-    const level4 = calculateRoi({ ...DEFAULT_INPUTS, packageLevelId: PACKAGE_TIERS[3].id });
+    const lowTier = calculateRoi({ ...DEFAULT_INPUTS, packageLevelId: PACKAGE_TIERS[0].id });
+    const highTier = calculateRoi({ ...DEFAULT_INPUTS, packageLevelId: PACKAGE_TIERS[2].id });
 
-    expect(level4.monthlyProfit).toBeGreaterThan(level1.monthlyProfit);
+    expect(highTier.monthlyProfit).toBeGreaterThan(lowTier.monthlyProfit);
   });
 
   it('reduces per-package profit and payback multiple as the subscription price increases', () => {

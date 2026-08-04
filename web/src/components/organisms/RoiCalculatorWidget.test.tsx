@@ -17,9 +17,9 @@ describe('RoiCalculatorWidget', () => {
     render(<RoiCalculatorWidget />);
 
     const select = screen.getByLabelText('Package level') as HTMLSelectElement;
-    fireEvent.change(select, { target: { value: PACKAGE_TIERS[3].id } });
+    fireEvent.change(select, { target: { value: PACKAGE_TIERS[2].id } });
 
-    const expected = calculateRoi({ ...DEFAULT_INPUTS, packageLevelId: PACKAGE_TIERS[3].id });
+    const expected = calculateRoi({ ...DEFAULT_INPUTS, packageLevelId: PACKAGE_TIERS[2].id });
     expect(screen.getByText(formatCurrency(expected.monthlyProfit))).toBeInTheDocument();
   });
 

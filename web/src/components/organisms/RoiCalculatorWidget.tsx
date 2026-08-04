@@ -115,7 +115,8 @@ export function RoiCalculatorWidget() {
           >
             <div
               id="price-option"
-              className="w-full rounded-[12px] border border-border bg-white px-4 py-3 font-body text-[14px] font-medium text-text-card"
+              aria-disabled="true"
+              className="w-full cursor-not-allowed rounded-[12px] border border-border bg-[#F5F5F6] px-4 py-3 font-body text-[14px] font-medium text-text-body"
             >
               {fixedPriceOption.label}
             </div>

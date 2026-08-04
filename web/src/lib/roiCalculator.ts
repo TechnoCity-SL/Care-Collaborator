@@ -8,10 +8,9 @@ import type {
 
 // Indicative Support at Home (SAH) package pricing tiers.
 export const PACKAGE_TIERS: RoiPackageTier[] = [
-  { id: 'sah-1', label: 'SAH Level 1 – $992 / month', monthlyPrice: 992 },
-  { id: 'sah-2', label: 'SAH Level 2 – $1,846 / month', monthlyPrice: 1846 },
-  { id: 'sah-3', label: 'SAH Level 3 – $2,984 / month', monthlyPrice: 2984 },
-  { id: 'sah-4', label: 'SAH Level 4 – $4,526 / month', monthlyPrice: 4526 },
+  { id: 'low', label: 'Low care – $992 / month', monthlyPrice: 992 },
+  { id: 'mid', label: 'Mid care – $2,984 / month', monthlyPrice: 2984 },
+  { id: 'high', label: 'High care – $4,526 / month', monthlyPrice: 4526 },
 ];
 
 export const UPLIFT_OPTIONS: RoiUpliftOption[] = [
@@ -28,7 +27,7 @@ export const PRICE_OPTIONS: RoiPriceOption[] = [
 
 export const DEFAULT_INPUTS: RoiCalculatorInputs = {
   packageCount: 500,
-  packageLevelId: 'sah-1',
+  packageLevelId: 'low',
   currentUtilisation: 55,
   upliftOptionId: 'conservative',
   priceOptionId: 'price-15',
