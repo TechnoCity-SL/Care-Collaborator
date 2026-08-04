@@ -26,7 +26,7 @@ describe('RoiCalculatorWidget', () => {
   it('updates the displayed value when the package count slider changes', () => {
     render(<RoiCalculatorWidget />);
 
-    const slider = screen.getByLabelText('Total number of packages') as HTMLInputElement;
+    const slider = screen.getByLabelText('Total number of Clients') as HTMLInputElement;
     fireEvent.change(slider, { target: { value: '1000' } });
 
     expect(screen.getByText('1,000')).toBeInTheDocument();

@@ -23,6 +23,7 @@ export function RoiCalculatorWidget() {
   const result = useMemo(() => calculateRoi(inputs), [inputs]);
   const selectedUplift = UPLIFT_OPTIONS.find((option) => option.id === inputs.upliftOptionId) ?? UPLIFT_OPTIONS[0];
   const upliftBadge = `+${selectedUplift.percentagePoints}%`;
+  const fixedPriceOption = PRICE_OPTIONS.find((option) => option.id === DEFAULT_INPUTS.priceOptionId) ?? PRICE_OPTIONS[0];
 
   return (
     <div className="relative shadow-2xl rounded-[20px]">
@@ -48,7 +49,7 @@ export function RoiCalculatorWidget() {
 
           <FormField
             id="package-count"
-            label="Total number of packages"
+            label="Total number of Clients"
             helperText="How many recipients are on the books"
             valueLabel={inputs.packageCount.toLocaleString('en-AU')}
             valueVariant="boxed"
@@ -86,7 +87,7 @@ export function RoiCalculatorWidget() {
             <Slider
               id="current-utilisation"
               min={0}
-              max={100}
+              max={90}
               step={1}
               value={inputs.currentUtilisation}
               onChange={(value) => setInputs((prev) => ({ ...prev, currentUtilisation: value }))}
@@ -112,12 +113,12 @@ export function RoiCalculatorWidget() {
             }
             badge={upliftBadge}
           >
-            <Select
+            <div
               id="price-option"
-              value={inputs.priceOptionId}
-              options={PRICE_OPTIONS}
-              onChange={(id) => setInputs((prev) => ({ ...prev, priceOptionId: id }))}
-            />
+              className="w-full rounded-[12px] border border-border bg-white px-4 py-3 font-body text-[14px] font-medium text-text-card"
+            >
+              {fixedPriceOption.label}
+            </div>
           </FormField>
         </div>
 
