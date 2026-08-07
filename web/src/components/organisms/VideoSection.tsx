@@ -20,10 +20,12 @@ export function VideoSection({ data }: VideoSectionProps) {
     subtext,
     video_url: videoUrl,
     video_file: videoFile,
+    cover_image: coverImage,
   } = data;
   const [isPlaying, setIsPlaying] = useState(false);
 
   const canPlay = !!videoFile?.url || !!videoUrl;
+  const hasCoverImage = !!coverImage?.url;
 
   const renderPlayer = () => {
     if (videoFile?.url) {
@@ -135,8 +137,18 @@ export function VideoSection({ data }: VideoSectionProps) {
 
           {/* Video player */}
           <div
-            className="relative aspect-[1300/666] overflow-hidden rounded-[20px] shadow-[129px_149px_55px_0px_rgba(0,0,0,0),82px_95px_50px_0px_rgba(0,0,0,0.01),46px_54px_43px_0px_rgba(0,0,0,0.05),21px_24px_31px_0px_rgba(0,0,0,0.09),5px_6px_17px_0px_rgba(0,0,0,0.1)] bg-video-player-gradient"
+            className={`relative aspect-[1300/666] overflow-hidden rounded-[20px] shadow-[129px_149px_55px_0px_rgba(0,0,0,0),82px_95px_50px_0px_rgba(0,0,0,0.01),46px_54px_43px_0px_rgba(0,0,0,0.05),21px_24px_31px_0px_rgba(0,0,0,0.09),5px_6px_17px_0px_rgba(0,0,0,0.1)] ${!isPlaying && hasCoverImage ? '' : 'bg-video-player-gradient'}`}
           >
+            {!isPlaying && hasCoverImage && (
+              <Image
+                src={coverImage.url}
+                alt={coverImage.alternativeText ?? ''}
+                fill
+                sizes="(min-width: 1300px) 1300px, 100vw"
+                className="object-cover"
+                priority
+              />
+            )}
             {isPlaying ? (
               renderPlayer()
             ) : (

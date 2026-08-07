@@ -156,6 +156,7 @@ export interface VideoSectionDTO {
   subtext?: string;
   video_url?: string;
   video_file?: CloudinaryMediaDTO;
+  cover_image?: CloudinaryMediaDTO;
 }
 
 export interface FeaturesSectionDTO {

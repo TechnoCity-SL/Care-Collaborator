@@ -28,6 +28,12 @@
       "multiple": false,
       "required": false,
       "allowedTypes": ["videos", "images"]
+    },
+    "cover_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
     }
   }
 }
