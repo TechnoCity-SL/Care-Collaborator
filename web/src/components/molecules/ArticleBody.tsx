@@ -43,6 +43,21 @@ const components: Components = {
         </span>
       </span>
     ) : null,
+  table: ({ children }) => (
+    <div className="mb-5 overflow-x-auto rounded-lg border border-gray-200">
+      <table className="w-full min-w-[640px] border-collapse text-left font-body text-sm text-gray-700">
+        {children}
+      </table>
+    </div>
+  ),
+  thead: ({ children }) => <thead className="bg-gray-50">{children}</thead>,
+  tr: ({ children }) => <tr className="border-b border-gray-200 last:border-0">{children}</tr>,
+  th: ({ children }) => (
+    <th scope="col" className="border-b border-gray-200 px-4 py-3 font-semibold text-gray-900">
+      {children}
+    </th>
+  ),
+  td: ({ children }) => <td className="px-4 py-3 align-top">{children}</td>,
 };
 
 export function ArticleBody({ body }: ArticleBodyProps) {

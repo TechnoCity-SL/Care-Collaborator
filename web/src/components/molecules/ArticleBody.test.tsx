@@ -22,4 +22,17 @@ describe('ArticleBody', () => {
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
+
+  it('renders a GFM pipe table as a styled HTML table', () => {
+    const body = ['| Service | Standard Hours |', '| --- | --- |', '| Personal care | $ |'].join('\n');
+    render(<ArticleBody body={body} />);
+
+    const table = screen.getByRole('table');
+    expect(table.className).toContain('border-collapse');
+
+    const columnHeader = screen.getByRole('columnheader', { name: 'Standard Hours' });
+    expect(columnHeader).toHaveAttribute('scope', 'col');
+
+    expect(screen.getByRole('cell', { name: 'Personal care' })).toBeInTheDocument();
+  });
 });
