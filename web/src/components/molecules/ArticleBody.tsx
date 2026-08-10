@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import type { Components } from 'react-markdown';
 
 interface ArticleBodyProps {
@@ -47,7 +48,9 @@ const components: Components = {
 export function ArticleBody({ body }: ArticleBodyProps) {
   return (
     <div className="max-w-none">
-      <ReactMarkdown components={components}>{body}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+        {body}
+      </ReactMarkdown>
     </div>
   );
 }

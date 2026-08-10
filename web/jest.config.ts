@@ -27,4 +27,16 @@ const config: Config = {
   },
 };
 
-export default createJestConfig(config);
+const jestConfig = async (): Promise<Config> => {
+  const mergedConfig = await createJestConfig(config)();
+  // react-markdown/remark-gfm pull in a long, version-sensitive chain of
+  // ESM-only unified/mdast/micromark/hast packages, so rather than hand-list
+  // every one of them, transform all of node_modules. next/jest's default
+  // transformIgnorePatterns has no allowance for them, so replace it outright
+  // rather than appending (Jest ignores a file if it matches ANY pattern in
+  // the array).
+  mergedConfig.transformIgnorePatterns = [];
+  return mergedConfig;
+};
+
+export default jestConfig;
