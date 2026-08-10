@@ -1,13 +1,21 @@
 import { strapiGet } from '@/lib/strapi';
 import { fetchReadCounts } from '@/repositories/readCountsRepository';
+import { calculateReadTime } from '@/utils/readTime';
 import type { InsightsPageDTO, ArticleDTO } from '@/types/pages';
 
 // Read counts are tracked live in Supabase (see /api/track-read), independent of
 // Strapi, so incrementing a read never has to wake the (scale-to-zero) CMS.
-async function withReadCounts(articles: ArticleDTO[]): Promise<ArticleDTO[]> {
+//
+// read_time is CMS-authored but optional — if an editor hasn't set it, it's
+// derived from the article body length so new articles never ship without one.
+async function withReadMeta(articles: ArticleDTO[]): Promise<ArticleDTO[]> {
   if (articles.length === 0) return articles;
   const counts = await fetchReadCounts(articles.map((article) => article.slug));
-  return articles.map((article) => ({ ...article, read_count: counts[article.slug] ?? 0 }));
+  return articles.map((article) => ({
+    ...article,
+    read_count: counts[article.slug] ?? 0,
+    read_time: article.read_time ?? calculateReadTime(article.body),
+  }));
 }
 
 export async function fetchInsightsPage(draft = false): Promise<InsightsPageDTO> {
@@ -60,7 +68,7 @@ export async function fetchArticles(params?: {
       COVER_IMAGE_POPULATE
   );
   return {
-    articles: await withReadCounts(response.data),
+    articles: await withReadMeta(response.data),
     total: response.meta.pagination.total,
   };
 }
@@ -69,7 +77,7 @@ export async function fetchFeaturedArticle(): Promise<ArticleDTO | null> {
   const response = await strapiGet<{ data: ArticleDTO[] }>(
     '/articles?filters[featured][$eq]=true&pagination[pageSize]=1' + COVER_IMAGE_POPULATE
   );
-  const [article] = await withReadCounts(response.data);
+  const [article] = await withReadMeta(response.data);
   return article ?? null;
 }
 
@@ -77,7 +85,7 @@ export async function fetchPopularArticles(): Promise<ArticleDTO[]> {
   const response = await strapiGet<{ data: ArticleDTO[] }>(
     '/articles?filters[popular][$eq]=true&pagination[pageSize]=4&sort=publishedAt:desc' + COVER_IMAGE_POPULATE
   );
-  return withReadCounts(response.data);
+  return withReadMeta(response.data);
 }
 
 export async function fetchArticleBySlug(slug: string, draft = false): Promise<ArticleDTO | null> {
@@ -90,7 +98,7 @@ export async function fetchArticleBySlug(slug: string, draft = false): Promise<A
       COVER_IMAGE_POPULATE,
     { draft }
   );
-  const [article] = await withReadCounts(response.data);
+  const [article] = await withReadMeta(response.data);
   return article ?? null;
 }
 

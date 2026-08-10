@@ -44,10 +44,12 @@
       "customField": "global::tag-picker"
     },
     "author": {
-      "type": "string"
+      "type": "string",
+      "default": "Sarah Rendell"
     },
     "author_role": {
-      "type": "string"
+      "type": "string",
+      "default": "Head of Operations"
     },
     "read_time": {
       "type": "integer"

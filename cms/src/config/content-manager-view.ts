@@ -550,17 +550,17 @@ const contentTypeFieldMeta: Record<string, FieldMetaMap> = {
     },
     author: {
       label: 'Author Name',
-      description: "Name of the article's author.",
+      description: "Name of the article's author. Defaults to Sarah Rendell — change it for this article if someone else wrote it.",
       placeholder: 'e.g. Jane Smith',
     },
     author_role: {
       label: 'Author Role',
-      description: "Job title shown next to the author's name.",
+      description: "Job title shown next to the author's name. Defaults to Head of Operations.",
       placeholder: 'e.g. Head of Product',
     },
     read_time: {
       label: 'Read Time (minutes)',
-      description: 'Estimated reading time shown on the article page.',
+      description: 'Optional — leave blank to auto-calculate from the article length. Set a value here to override it.',
       placeholder: 'e.g. 5',
     },
     featured: {
