@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { HeroSection } from '@/components/organisms/HeroSection';
 import { SearchBar } from '@/components/molecules/SearchBar';
 import { FilterPills } from '@/components/molecules/FilterPills';
@@ -47,6 +47,27 @@ export function InsightsExplorer({ pageData, articles, featuredArticle, popularA
 
   const visibleArticles = filteredArticles.slice(0, visibleCount);
   const hasMore = filteredArticles.length > visibleCount;
+
+  const loadMoreRef = useRef<HTMLButtonElement>(null);
+
+  // Scrolling the "Load more" button into view loads the next batch
+  // automatically; the button itself stays as a keyboard-operable fallback.
+  useEffect(() => {
+    if (!hasMore) return;
+    const trigger = loadMoreRef.current;
+    if (!trigger) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisibleCount((v) => v + PAGE_SIZE);
+        }
+      },
+      { rootMargin: '400px' }
+    );
+    observer.observe(trigger);
+    return () => observer.disconnect();
+  }, [hasMore]);
 
   function handleSelectCategory(value: string) {
     setCategory(value);
@@ -100,6 +121,7 @@ export function InsightsExplorer({ pageData, articles, featuredArticle, popularA
               {hasMore && (
                 <div className="mt-10 text-center">
                   <button
+                    ref={loadMoreRef}
                     type="button"
                     onClick={() => setVisibleCount((v) => v + PAGE_SIZE)}
                     className="bg-btn-blue bg-clip-text font-body text-sm font-medium text-transparent transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
@@ -108,6 +130,9 @@ export function InsightsExplorer({ pageData, articles, featuredArticle, popularA
                   </button>
                 </div>
               )}
+              <p className="sr-only" aria-live="polite">
+                Showing {visibleArticles.length} of {filteredArticles.length} articles
+              </p>
             </div>
 
             {/* Sidebar */}

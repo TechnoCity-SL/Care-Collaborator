@@ -263,6 +263,11 @@ export interface ArticleDTO {
   seo?: SeoDTO;
 }
 
+export interface ArticleNeighborDTO {
+  slug: string;
+  title: string;
+}
+
 export interface InsightsPageDTO {
   hero_banner?: HeroBannerDTO;
   sidebar_cta_heading?: string;

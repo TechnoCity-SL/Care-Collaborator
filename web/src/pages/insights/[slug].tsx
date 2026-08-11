@@ -9,18 +9,20 @@ import { ArticleBody } from '@/components/molecules/ArticleBody';
 import { ListenToArticle } from '@/components/molecules/ListenToArticle';
 import { Tag } from '@/components/atoms/Tag';
 import { TagBadge } from '@/components/atoms/TagBadge';
-import { fetchArticleBySlug, fetchAllArticleSlugs } from '@/repositories/insightsRepository';
+import { fetchArticleBySlug, fetchAllArticleSlugs, fetchAdjacentArticles } from '@/repositories/insightsRepository';
 import { fetchGlobal } from '@/repositories/globalRepository';
 import { logger } from '@/utils/logger';
 import { formatReadMeta } from '@/utils/formatReadMeta';
-import type { ArticleDTO, GlobalDTO } from '@/types/pages';
+import type { ArticleDTO, ArticleNeighborDTO, GlobalDTO } from '@/types/pages';
 
 interface ArticlePageProps {
   article: ArticleDTO;
   globalData: GlobalDTO;
+  previousArticle: ArticleNeighborDTO | null;
+  nextArticle: ArticleNeighborDTO | null;
 }
 
-const ArticlePage: NextPage<ArticlePageProps> = ({ article }) => {
+const ArticlePage: NextPage<ArticlePageProps> = ({ article, previousArticle, nextArticle }) => {
   const date = new Date(article.publishedAt).toLocaleDateString('en-AU', {
     day: 'numeric',
     month: 'long',
@@ -103,7 +105,45 @@ const ArticlePage: NextPage<ArticlePageProps> = ({ article }) => {
       <ArticleLayout>
         <ArticleBody body={article.body} />
 
-        <div className="mt-12 border-t border-border pt-8">
+        {(previousArticle || nextArticle) && (
+          <nav
+            aria-label="More articles"
+            className="mt-12 flex flex-col gap-6 border-t border-border pt-8 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
+          >
+            {previousArticle ? (
+              <Link
+                href={`/insights/${previousArticle.slug}`}
+                className="group flex flex-col gap-1 sm:max-w-[45%]"
+              >
+                <span className="text-xs font-semibold uppercase tracking-wide text-muted">
+                  ← Previous
+                </span>
+                <span className="font-body text-sm font-medium text-text-dark transition-colors group-hover:text-blue">
+                  {previousArticle.title}
+                </span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {nextArticle ? (
+              <Link
+                href={`/insights/${nextArticle.slug}`}
+                className="group flex flex-col gap-1 sm:max-w-[45%] sm:text-right"
+              >
+                <span className="text-xs font-semibold uppercase tracking-wide text-muted">
+                  Next →
+                </span>
+                <span className="font-body text-sm font-medium text-text-dark transition-colors group-hover:text-blue">
+                  {nextArticle.title}
+                </span>
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+        )}
+
+        <div className="mt-8 border-t border-border pt-8">
           <Link
             href="/insights"
             className="text-sm font-semibold text-green hover:text-green-dark transition-colors"
@@ -140,8 +180,13 @@ export const getStaticProps: GetStaticProps<ArticlePageProps> = async ({ params,
     ]);
     if (!article) return { notFound: true };
 
+    const { previous: previousArticle, next: nextArticle } = await fetchAdjacentArticles(
+      article.slug,
+      article.publishedAt
+    );
+
     return {
-      props: { article, globalData },
+      props: { article, globalData, previousArticle, nextArticle },
       revalidate: 3600,
     };
   } catch (error) {

@@ -4,7 +4,7 @@ import { generateNextSeo } from 'next-seo/pages';
 import { InsightsExplorer } from '@/components/organisms/InsightsExplorer';
 import {
   fetchInsightsPage,
-  fetchArticles,
+  fetchAllArticles,
   fetchFeaturedArticle,
   fetchPopularArticles,
   fetchCategories,
@@ -53,11 +53,11 @@ const InsightsIndexPage: NextPage<InsightsIndexPageProps> = ({
 
 export const getStaticProps: GetStaticProps<InsightsIndexPageProps> = async (context) => {
   try {
-    const [pageData, globalData, featuredArticle, { articles }, popularArticles, categories] = await Promise.all([
+    const [pageData, globalData, featuredArticle, articles, popularArticles, categories] = await Promise.all([
       fetchInsightsPage(context.draftMode),
       fetchGlobal(),
       fetchFeaturedArticle(),
-      fetchArticles({ pageSize: 60 }),
+      fetchAllArticles(),
       fetchPopularArticles(),
       fetchCategories(),
     ]);
